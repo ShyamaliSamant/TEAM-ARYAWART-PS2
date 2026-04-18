@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Activity, Cpu, FileText, Info, Home, Menu, X, Radio, Square, RotateCcw, Zap } from 'lucide-react'
+import { Activity, Cpu, FileText, Info, Home, Menu, Moon, Sun, X, Radio, Zap } from 'lucide-react'
 import { useSimulation } from '../context/SimulationContext.jsx'
+import { useTheme } from '../context/ThemeContext.jsx'
 
 const NAV_LINKS = [
   { path: '/', label: 'Home', icon: Home },
@@ -22,14 +23,15 @@ export default function Navbar() {
   const location = useLocation()
   const [mobileOpen, setMobileOpen] = useState(false)
   const { demoActive, setDemoActive, mode, isListening, score } = useSimulation()
+  const { theme, toggleTheme, isDark } = useTheme()
 
   const modeStyle = MODE_COLORS[mode] || MODE_COLORS.AUTO
 
   return (
     <>
       <nav style={{
-        background: 'linear-gradient(90deg, #080c14ee, #0d1424ee)',
-        borderBottom: '1px solid #00ff8820',
+        background: 'linear-gradient(90deg, var(--nav-bg-start), var(--nav-bg-end))',
+        borderBottom: '1px solid var(--app-border)',
         backdropFilter: 'blur(20px)',
         position: 'sticky',
         top: 0,
@@ -49,7 +51,7 @@ export default function Navbar() {
               </div>
               <div>
                 <span style={{ color: '#00ff88', fontWeight: 800, fontSize: '20px', fontFamily: 'JetBrains Mono, monospace', letterSpacing: '-0.5px' }}>AcuSense-AI</span>
-                <span style={{ color: '#64748b', fontSize: '10px', display: 'block', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>SMART MFG INTELLIGENCE</span>
+                <span style={{ color: 'var(--text-muted)', fontSize: '10px', display: 'block', letterSpacing: '0.1em', fontFamily: 'JetBrains Mono, monospace' }}>SMART MFG INTELLIGENCE</span>
               </div>
             </Link>
 
@@ -93,6 +95,31 @@ export default function Navbar() {
                 {mode}
               </div>
 
+              {/* Theme Toggle */}
+              <button
+                onClick={toggleTheme}
+                aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
+                style={{
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
+                  padding: '6px 10px',
+                  borderRadius: '8px',
+                  cursor: 'pointer',
+                  border: '1px solid var(--toggle-border)',
+                  background: 'var(--toggle-bg)',
+                  color: 'var(--toggle-fg)',
+                  fontSize: '12px',
+                  fontWeight: 600,
+                  fontFamily: 'JetBrains Mono, monospace',
+                  transition: 'all 0.2s ease',
+                }}
+              >
+                {isDark ? <Sun size={14} /> : <Moon size={14} />}
+                <span>{theme === 'dark' ? 'LIGHT' : 'DARK'}</span>
+              </button>
+
               {/* Demo Toggle */}
               <button
                 id="demo-toggle-btn"
@@ -102,7 +129,7 @@ export default function Navbar() {
                   padding: '6px 14px', borderRadius: '6px', cursor: 'pointer',
                   border: demoActive ? '1px solid #00ff88' : '1px solid #334155',
                   background: demoActive ? '#00ff8820' : 'transparent',
-                  color: demoActive ? '#00ff88' : '#64748b',
+                  color: demoActive ? '#00ff88' : 'var(--text-muted)',
                   fontSize: '12px', fontWeight: 600,
                   fontFamily: 'JetBrains Mono, monospace',
                   transition: 'all 0.2s',
@@ -115,7 +142,7 @@ export default function Navbar() {
               {/* Mobile Menu */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', padding: '4px' }}
+                style={{ background: 'none', border: 'none', color: 'var(--text-muted)', cursor: 'pointer', padding: '4px' }}
               >
                 {mobileOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
@@ -130,7 +157,7 @@ export default function Navbar() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              style={{ borderTop: '1px solid #00ff8815', overflow: 'hidden' }}
+              style={{ borderTop: '1px solid var(--app-border)', overflow: 'hidden' }}
             >
               <div style={{ padding: '12px 20px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
                 {NAV_LINKS.map(({ path, label, icon: Icon }) => (

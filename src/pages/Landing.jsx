@@ -195,7 +195,7 @@ export default function Landing() {
             style={{ display: 'flex', justifyContent: 'center', gap: '16px', marginTop: '56px', flexWrap: 'wrap' }}
           >
             {[
-              { label: 'Accuracy', value: '97.3%', color: '#00ff88' },
+              { label: 'Accuracy', value: '92.9%', color: '#00ff88' },
               { label: 'Latency', value: '<100ms', color: '#00d4ff' },
               { label: 'Defect Types', value: '12+', color: '#bf00ff' },
               { label: 'Uptime', value: '99.9%', color: '#ffdd00' },

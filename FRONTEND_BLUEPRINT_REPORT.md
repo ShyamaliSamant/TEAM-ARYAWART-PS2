@@ -1,4 +1,4 @@
-# Frontend Structural Report: AcuSense-AI
+# Frontend Structural Report: AcoustiAI
 
 ## 1. Project Overview
 

@@ -1,5 +1,33 @@
 @import "tailwindcss";
 
+:root {
+  color-scheme: dark;
+  --app-bg: #080c14;
+  --app-surface: #0d1424;
+  --app-border: #00ff8820;
+  --text-primary: #e2e8f0;
+  --text-muted: #64748b;
+  --nav-bg-start: #080c14ee;
+  --nav-bg-end: #0d1424ee;
+  --toggle-bg: #111a2e;
+  --toggle-border: #334155;
+  --toggle-fg: #e2e8f0;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --app-bg: #f4f8ff;
+  --app-surface: #ffffff;
+  --app-border: #d6e1f0;
+  --text-primary: #0f172a;
+  --text-muted: #475569;
+  --nav-bg-start: rgba(255, 255, 255, 0.94);
+  --nav-bg-end: rgba(240, 246, 255, 0.94);
+  --toggle-bg: #ffffff;
+  --toggle-border: #cbd5e1;
+  --toggle-fg: #0f172a;
+}
+
 @theme {
   --color-neon-green: #00ff88;
   --color-neon-yellow: #ffdd00;
@@ -27,10 +55,11 @@ html {
 
 body {
   font-family: 'Inter', sans-serif;
-  background-color: #080c14;
-  color: #e2e8f0;
+  background-color: var(--app-bg);
+  color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 ::-webkit-scrollbar {
@@ -39,11 +68,11 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0d1424;
+  background: var(--app-surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #00ff8833;
+  background: #00ff8840;
   border-radius: 3px;
 }
 
