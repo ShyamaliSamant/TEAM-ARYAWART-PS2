@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 node_modules/
 AcoustiAI-ReactNative/node_modules/
 AcoustiAI-ReactNative/.expo/
@@ -22,3 +23,29 @@ Thumbs.db
 # android / ios build
 android/
 ios/
+=======
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+>>>>>>> d4bb740c24a3fcdfde3e82001672b8cc5f19a693
