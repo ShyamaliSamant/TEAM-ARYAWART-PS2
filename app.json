@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "AcoustiAI",
+    "slug": "acoustiai-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "dark",
+    "assetBundlePatterns": [
+      "**/*"
+    ],
+    "ios": {
+      "supportsTabletMode": true,
+      "bundleIdentifier": "com.acoustiai.mobile"
+    },
+    "android": {
+      "permissions": [
+        "RECORD_AUDIO",
+        "INTERNET"
+      ]
+    },
+    "plugins": [
+      "expo-font"
+    ]
+  }
+}

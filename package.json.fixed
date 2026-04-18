@@ -1,0 +1,37 @@
+{
+  "name": "AcoustiAI-ReactNative",
+  "version": "1.0.0",
+  "description": "AI-Powered Acoustic Intelligence for Smart Manufacturing - React Native Edition",
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "expo": "~51.0.0",
+    "react": "18.2.0",
+    "react-native": "0.74.1",
+    "react-native-safe-area-context": "~4.8.2",
+    "react-native-gesture-handler": "~2.16.1",
+    "react-native-reanimated": "~3.10.1",
+    "react-native-screens": "~3.31.1",
+    "@react-navigation/native": "~6.1.0",
+    "@react-navigation/bottom-tabs": "~6.5.0",
+    "@react-navigation/native-stack": "~6.9.0",
+    "react-native-chart-kit": "~6.12.0",
+    "react-native-svg": "^15.2.0",
+    "nativewind": "~2.0.11",
+    "tailwindcss": "~3.4.1",
+    "@expo/vector-icons": "^14.0.0",
+    "expo-status-bar": "~1.12.1",
+    "expo-constants": "~16.0.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.24.5",
+    "@types/react": "^18.2.45",
+    "typescript": "^5.4.5"
+  },
+  "private": true
+}
